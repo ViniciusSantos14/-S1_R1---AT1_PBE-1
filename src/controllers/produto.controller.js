@@ -1,7 +1,9 @@
+// Importa os modelos de produtos e categorias
 import { produtoModel } from "../models/produtos.models.js";
 import { categoriaModel } from "../models/categoria.models.js";
 
 const produtoController = {
+    // Lista todos os produtos
     listarProdutos: async (req, res) => {
         try {
             const produtos = await produtoModel.buscarTodos();
@@ -11,6 +13,7 @@ const produtoController = {
         }
     },
 
+    // Busca um produto pelo ID
     selecionarProduto: async (req, res) => {
         try {
             const { id } = req.params;
@@ -22,12 +25,15 @@ const produtoController = {
         }
     },
 
+    // Cria um novo produto
     criarProduto: async (req, res) => {
         try {
             const { nomeProduto, preco, categoriaId } = req.body;
+            // Valida campos obrigatórios
             if (!nomeProduto || preco == null || !categoriaId) {
                 return res.status(400).json({ message: "Dados incompletos." });
             }
+            // Verifica se a categoria existe
             const categoria = await categoriaModel.buscarPorId(categoriaId);
             if (!categoria) return res.status(400).json({ message: "Categoria inexistente." });
 
@@ -38,13 +44,16 @@ const produtoController = {
         }
     },
 
+    // Edita um produto existente
     editarProduto: async (req, res) => {
         try {
             const { id } = req.params;
             const { nomeProduto, preco, categoriaId } = req.body;
+            // Valida campos obrigatórios
             if (!nomeProduto || preco == null || !categoriaId) {
                 return res.status(400).json({ message: "Dados incompletos." });
             }
+            // Verifica se a categoria existe
             const categoria = await categoriaModel.buscarPorId(categoriaId);
             if (!categoria) return res.status(400).json({ message: "Categoria inexistente." });
 
@@ -55,6 +64,7 @@ const produtoController = {
         }
     },
 
+    // Remove um produto do banco
     excluirProduto: async (req, res) => {
         try {
             const { id } = req.params;

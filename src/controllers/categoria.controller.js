@@ -1,6 +1,8 @@
+// Importa o modelo de dados
 const { categoriaModel } = require("../models/categoriaModel");
 
 const categoriaController = {
+    // Lista tudo
     listarCategorias: async (req, res) => {
         try {
             const categorias = await categoriaModel.buscarTodas();
@@ -10,10 +12,12 @@ const categoriaController = {
         }
     },
 
+    // Busca por ID
     selecionarCategoria: async (req, res) => {
         try {
             const { id } = req.params;
             const categoria = await categoriaModel.buscarPorId(id);
+            // Erro se não achar
             if (!categoria) return res.status(404).json({ message: "Não encontrada." });
             res.status(200).json(categoria);
         } catch (error) {
@@ -21,9 +25,11 @@ const categoriaController = {
         }
     },
 
+    // Cria nova categoria
     criarCategoria: async (req, res) => {
         try {
             const { nomeCategoria } = req.body;
+            // Valida campo vazio
             if (!nomeCategoria) return res.status(400).json({ message: "Nome obrigatório." });
             const id = await categoriaModel.inserirCategoria(nomeCategoria);
             res.status(201).json({ id, nomeCategoria });
@@ -32,6 +38,7 @@ const categoriaController = {
         }
     },
 
+    // Atualiza dados
     editarCategoria: async (req, res) => {
         try {
             const { id } = req.params;
@@ -44,6 +51,7 @@ const categoriaController = {
         }
     },
 
+    // Remove do banco
     excluirCategoria: async (req, res) => {
         try {
             const { id } = req.params;
@@ -55,4 +63,5 @@ const categoriaController = {
     }
 };
 
+// Exporta o objeto
 module.exports = { categoriaController };
