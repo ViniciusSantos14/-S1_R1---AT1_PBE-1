@@ -1,6 +1,6 @@
-import imagemController from "../controllers/imagem.controller.js";
-import uploadFile from "../middlewares/uploadDocuments.middleware.js";
-import uploadImage from "../middlewares/uploadmage.middleware.js";
+import { imagemController } from "../controllers/imagem.controller.js"; 
+import uploadFile from "../middlewares/uploadimage.middleware.js";
+import uploadImage from "../middlewares/uploadimage.middleware.js";
 
 import { Router } from "express";
 

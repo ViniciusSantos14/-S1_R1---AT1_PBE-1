@@ -10,7 +10,7 @@ const imagemController = {
 
         } catch (error) {
             console.error(error);
-            res.status(500).json({ message: 'Ocorreu um erro no servidor',
+            res.status(500).json({ message: 'Ocorreu um erro ano servidor',
                 errorMessage: error.message});
         }
         

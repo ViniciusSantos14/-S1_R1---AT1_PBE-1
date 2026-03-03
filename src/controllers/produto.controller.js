@@ -1,5 +1,5 @@
-const { produtoModel } = require("../models/produtoModel");
-const { categoriaModel } = require("../models/categoriaModel");
+import { produtoModel } from "../models/produtos.models.js";
+import { categoriaModel } from "../models/categoria.models.js";
 
 const produtoController = {
     listarProdutos: async (req, res) => {
@@ -66,4 +66,4 @@ const produtoController = {
     }
 };
 
-module.exports = { produtoController };
+export { produtoController };

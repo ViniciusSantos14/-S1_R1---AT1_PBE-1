@@ -1,12 +1,12 @@
 import { Router } from "express";
-import { categoriaController } from "../controllers/categoriaController.js";
+import { produtoController } from "../controllers/produto.controller.js";
 
-const categoriaRoutes = Router();
+const produtoRoutes = Router();
 
-categoriaRoutes.get('/categorias', categoriaController.listarCategorias);
-categoriaRoutes.get('/categorias/:id', categoriaController.selecionarCategoria);
-categoriaRoutes.post('/categorias', categoriaController.criarCategoria);
-categoriaRoutes.put('/categorias/:id', categoriaController.editarCategoria);
-categoriaRoutes.delete('/categorias/:id', categoriaController.excluirCategoria);
+produtoRoutes.get("/", produtoController.listarProdutos);
+produtoRoutes.get("/:id", produtoController.selecionarProduto);
+produtoRoutes.post("/", produtoController.criarProduto);
+produtoRoutes.put("/:id", produtoController.editarProduto);
+produtoRoutes.delete("/:id", produtoController.excluirProduto);
 
-export default categoriaRoutes;
+export default produtoRoutes;
